@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Surprise For You ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="back"></canvas>
+<canvas id="front"></canvas>
+<button id="mute" class="hide" aria-label="Bật hoặc tắt âm thanh">🔊</button>
+
+<main id="intro" class="screen">
+  <h1>A Little Surprise For You ✨</h1>
+  <div class="stage" id="stage">
+    <div class="box" id="box">
+      <div class="f" style="transform:translateZ(80px)"></div>
+      <div class="f" style="transform:rotateY(180deg) translateZ(80px)"></div>
+      <div class="f" style="transform:rotateY(90deg) translateZ(80px)"></div>
+      <div class="f" style="transform:rotateY(-90deg) translateZ(80px)"></div>
+      <div class="lid">
+        <div class="l" style="transform:translateZ(88px)"></div>
+        <div class="l" style="transform:rotateY(180deg) translateZ(88px)"></div>
+        <div class="l" style="transform:rotateY(90deg) translateZ(88px)"></div>
+        <div class="l" style="transform:rotateY(-90deg) translateZ(88px)"></div>
+        <div class="top"></div>
+        <div class="bow">🎀</div>
+      </div>
+    </div>
+    <div class="burst"></div>
+  </div>
+  <p style="font-size:1.2rem">Có một món quà nhỏ dành riêng cho chị...</p>
+  <button id="openBtn">MỞ QUÀ NGAY 🎁</button>
+</main>
+
+<section id="wish" class="screen hide">
+  <article class="card">
+    <span class="c" style="top:8px;left:10px">🌸</span><span class="c" style="top:8px;right:10px">🎇</span>
+    <span class="c" style="bottom:8px;left:10px">🧧</span><span class="c" style="bottom:8px;right:10px">🌟</span>
+    <h2>HAPPY NEW YEAR 🎆</h2>
+    <p class="sub">Wishing You A Wonderful Year Ahead 💖</p>
+    <div class="wrap" id="wrap" title="Chạm để hiện hết"><div id="ghost" aria-hidden="true"></div><div id="typed"></div></div>
+    <button id="more" class="hide">NHẬN THÊM MAY MẮN 🍀</button>
+  </article>
+</section>
+
+<div id="finale" class="hide">
+  <h1>Chúc chị một năm mới thật tuyệt vời nhé! 💖</h1>
+  <button id="backBtn">Xem lại thiệp 💌</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+:root{--gold:#ffd66b;--ruby:#c8102e;--pink:#ffc2d8;--lav:#b9a0ff;--night:#0b1240;--cream:#fff6ec}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:'Baloo 2',system-ui,sans-serif;color:var(--cream);overflow-x:hidden;
+  background:linear-gradient(135deg,var(--night),#2a1463,#5b1a52,var(--night));background-size:300% 300%;animation:bg 18s ease infinite}
+@keyframes bg{50%{background-position:100% 100%}}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#back{z-index:0}#front{z-index:5}
+.screen{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:60px 16px 30px;text-align:center;transition:opacity .8s,transform .8s}
+.hide{display:none!important}
+.out{opacity:0;transform:scale(1.15)}
+h1,h2{font-family:'Dancing Script',cursive;color:var(--gold);text-shadow:0 0 18px #ffb347aa;line-height:1.25}
+h1{font-size:clamp(2rem,7vw,3.6rem)}
+button{font:700 1.1rem 'Baloo 2',system-ui,sans-serif;border:0;border-radius:50px;padding:12px 30px;cursor:pointer;color:#5a0a18;
+  background:linear-gradient(100deg,#fff1b8,var(--gold),#ffab5e);box-shadow:0 0 24px #ffd66b99;transition:transform .2s}
+button:hover{transform:translateY(-3px) scale(1.05)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:disabled{opacity:.6}
+
+/* HỘP QUÀ 3D */
+.stage{width:260px;height:270px;perspective:900px;position:relative}
+.stage::before{content:'';position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(#ffd66b66,transparent 65%);animation:pulse 2.5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.6}}
+.box{position:absolute;left:50px;top:80px;width:160px;height:160px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-32deg);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{translate:0 -10px}}
+.f{position:absolute;width:160px;height:160px;background:linear-gradient(90deg,transparent 40%,#ffe9a0 40% 50%,#e8a92f 50% 60%,transparent 60%),linear-gradient(#e3213f,#8d0820)}
+.lid{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,1.5,.5,1)}
+.l{position:absolute;left:-8px;width:176px;height:36px;top:-12px;background:linear-gradient(90deg,transparent 42%,#ffe9a0 42% 58%,transparent 58%),#c8102e;border-bottom:4px solid var(--gold)}
+.top{position:absolute;width:176px;height:176px;left:-8px;top:-100px;transform:rotateX(90deg);background:linear-gradient(90deg,transparent 42%,#ffd66b 42% 58%,transparent 58%),linear-gradient(transparent 42%,#ffd66b 42% 58%,transparent 58%),#d71a38}
+.bow{position:absolute;left:30px;top:-72px;width:100px;font-size:80px;line-height:1;transform:rotateY(32deg);filter:drop-shadow(0 0 14px var(--gold))}
+.shake{animation:shake .15s linear 6}
+@keyframes shake{25%{rotate:3deg}75%{rotate:-3deg}}
+.open .lid{transform:translateY(-150px) rotateX(35deg) rotateZ(-18deg)}
+.burst{position:absolute;left:50%;top:40%;width:20px;height:20px;border-radius:50%;pointer-events:none;background:#fff5c2;box-shadow:0 0 80px 50px #ffd66b;opacity:0;z-index:2}
+.open .burst{animation:burst 1.6s forwards}
+@keyframes burst{30%{opacity:1;transform:scale(5)}100%{opacity:0;transform:scale(40)}}
+
+/* THIỆP */
+.card{position:relative;width:min(620px,100%);padding:46px 26px 34px;border-radius:26px;color:#6b1738;background:linear-gradient(160deg,#fffaf0,#ffe6ef);
+  border:5px double #d9a520;box-shadow:0 0 30px #ffd66bcc,0 0 90px #ff8fb366;animation:pop 1s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.5) rotate(-5deg)}}
+.c{position:absolute;font-size:1.7rem;animation:pulse 3s infinite}
+.card h2{color:var(--ruby);font-size:clamp(2rem,8vw,3.2rem);text-shadow:0 0 14px #ffd66b}
+.sub{font-weight:700;color:#8a5bd1;margin-bottom:18px}
+.wrap{display:grid;text-align:left;font-size:clamp(1rem,4vw,1.18rem);line-height:1.7;white-space:pre-line;cursor:pointer}
+.wrap>div{grid-area:1/1}
+#ghost{visibility:hidden}
+#more{margin-top:20px}
+#finale{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:20px;text-align:center;background:#0b1240d9;animation:pop .8s}
+#mute{position:fixed;top:12px;right:12px;z-index:9;padding:6px 14px;font-size:1.1rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+/* ===== SỬA LỜI CHÚC Ở ĐÂY ===== */
+const MESSAGE = `Mới đó mà đã 1 năm ròiii, nhanh ghê lun áaa! 🥹💗
+
+Năm mới ròi nên em mong mọi lo toan hay phiền muộn của chị tan biến hết nhaa 🌷✨
+
+Chúc chị năm mới có thật nhìu sức khỏe, hạnh phúc, thiệt rực rỡ nhóoo! 🎀💐
+
+Mong rằng năm nay sẽ mang đến cho chị thật nhiều niềm vui, những điều tuyệt vời và những khoảnh khắc đáng nhớ nhất! 🫶🏻🌟`;
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = innerWidth < 700;
+const COLORS = ['#ffd66b','#ff4d6d','#ffc2d8','#b9a0ff','#7fd8ff','#fff'];
+const rand = (a,b) => a + Math.random()*(b-a);
+const pick = a => a[Math.random()*a.length|0];
+
+/* ===== ÂM THANH (Web Audio, không cần file nhạc) ===== */
+let ac, master, step = 0, nextTime = 0, mood = 'happy', muted = false;
+function initAudio(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return;
+  ac = new AC(); ac.resume();
+  master = ac.createGain(); master.connect(ac.destination);
+  nextTime = ac.currentTime + 1.8;
+  setInterval(music, 100);
+}
+function tone(freq, t, dur, vol=.1, type='sine', slide){
+  if(!ac) return;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq,t);
+  if(slide) o.frequency.exponentialRampToValueAtTime(slide,t+dur);
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vol,t+.02);
+  g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(master); o.start(t); o.stop(t+dur);
+}
+function noise(dur, vol){
+  if(!ac) return;
+  const b = ac.createBuffer(1, ac.sampleRate*dur, ac.sampleRate), d = b.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i] = (Math.random()*2-1) * (1-i/d.length)**3;
+  const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter();
+  f.type='lowpass'; f.frequency.value=1500; g.gain.value=vol;
+  s.buffer=b; s.connect(f).connect(g).connect(master); s.start();
+}
+const bells = () => [1047,1319,1568,2093].forEach((f,i)=>tone(f, ac?.currentTime + i*.13, 1.4, .09));
+// Giai điệu tự soạn: 0 là nốt nghỉ
+const TUNES = {
+  happy:{gap:.24, notes:[523,659,784,659,880,784,659,0,587,698,880,698,784,659,523,0]},
+  warm: {gap:.5,  notes:[523,0,659,784,880,0,784,659,698,0,880,784,659,587,523,0]}
+};
+function music(){
+  if(ac.state!=='running') return;
+  const {gap,notes} = TUNES[mood];
+  if(nextTime < ac.currentTime) nextTime = ac.currentTime;
+  while(nextTime < ac.currentTime + .3){
+    const n = notes[step % notes.length];
+    if(n) tone(n, nextTime, gap*2.2, .07, mood==='happy'?'triangle':'sine');
+    if(step%4===0) tone([131,175,147,196][(step/4)%4], nextTime, gap*4, .07);
+    step++; nextTime += gap;
+  }
+}
+$('mute').onclick = () => {
+  muted = !muted;
+  if(master) master.gain.value = muted ? 0 : 1;
+  $('mute').textContent = muted ? '🔇' : '🔊';
+};
+document.addEventListener('visibilitychange', () => ac && (document.hidden ? ac.suspend() : ac.resume()));
+
+/* ===== HIỆU ỨNG CANVAS ===== */
+const back = $('back').getContext('2d'), front = $('front').getContext('2d');
+let W, H;
+function resize(){
+  W = innerWidth; H = innerHeight;
+  const r = Math.min(devicePixelRatio||1, 1.5);
+  for(const x of [back,front]){ x.canvas.width=W*r; x.canvas.height=H*r; x.setTransform(r,0,0,r,0,0); }
+}
+resize(); addEventListener('resize', resize);
+const stars = Array.from({length:small?60:130}, ()=>({x:Math.random(),y:Math.random(),r:rand(.5,2),p:rand(0,6)}));
+const motes = Array.from({length:calm?8:small?20:40}, ()=>({x:Math.random(),y:Math.random(),s:rand(.0002,.0007),r:rand(1,3),c:pick(COLORS)}));
+let sparks = [], bits = [], opened = false;
+
+function firework(x=rand(W*.1,W*.9), y=rand(H*.1,H*.5), sound=false){
+  const c = pick(COLORS), n = small?35:60;
+  for(let i=0;i<n;i++){
+    const a = i/n*6.283, v = rand(1,4.5);
+    sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c});
+  }
+  if(sound) noise(.7,.22);
+}
+// Giấy kim tuyến (text rỗng) hoặc trái tim, hoa
+function drop(text='', y=rand(-H*.5,0)){
+  bits.push({x:rand(0,W),y,vy:rand(1,3),a:rand(0,6),c:pick(COLORS),text});
+}
+function trail(e){
+  if(calm) return;
+  for(let i=0;i<2;i++) sparks.push({x:e.clientX,y:e.clientY,vx:rand(-1,1),vy:rand(-1,1),life:.6,c:pick(COLORS),top:true});
+}
+addEventListener('pointermove', trail); addEventListener('pointerdown', trail);
+
+function frame(t){
+  back.clearRect(0,0,W,H); front.clearRect(0,0,W,H);
+  for(const s of stars){
+    back.globalAlpha = .4 + .6*Math.abs(Math.sin(t/800+s.p));
+    back.fillStyle='#fff'; back.fillRect(s.x*W, s.y*H, s.r, s.r);
+  }
+  back.globalAlpha=.7;
+  for(const m of motes){
+    m.y -= m.s; if(m.y<0) m.y=1;
+    back.fillStyle=m.c; back.beginPath(); back.arc(m.x*W+Math.sin(t/1500+m.r*9)*12, m.y*H, m.r, 0, 7); back.fill();
+  }
+  sparks = sparks.filter(p => p.life>0);
+  for(const p of sparks){
+    p.x+=p.vx; p.y+=p.vy; p.vy+=.035; p.vx*=.98; p.life-=.014;
+    const x = p.top ? front : back;
+    x.globalAlpha=Math.max(p.life,0); x.fillStyle=p.c; x.fillRect(p.x,p.y,3,3);
+  }
+  bits = bits.filter(b => b.y < H+30);
+  for(const b of bits){
+    b.y+=b.vy; b.a+=.05; b.x+=Math.sin(b.a);
+    front.globalAlpha = b.text ? .75 : .9;
+    if(b.text){ front.font='20px sans-serif'; front.fillText(b.text,b.x,b.y); }
+    else { front.fillStyle=b.c; front.fillRect(b.x,b.y,8,4+6*Math.abs(Math.sin(b.a))); }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+setInterval(()=>{ if(!document.hidden && !calm) firework(undefined,undefined,opened && Math.random()<.3); }, 1600);
+setInterval(()=>{ if(!document.hidden && opened && !calm) drop(pick(['💖','🌸','💗','🌷']), -20); }, 900);
+
+/* ===== KỊCH BẢN ===== */
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+$('openBtn').onclick = async () => {
+  $('openBtn').disabled = true;
+  initAudio(); $('mute').classList.remove('hide');
+  $('box').classList.add('shake');
+  [0,.15,.3,.45].forEach(d=>tone(180,ac?.currentTime+d,.12,.2,'square',90));
+  await wait(950);
+  $('stage').classList.add('open');
+  tone(300,ac?.currentTime,.5,.2,'sine',1400); bells(); noise(1,.35);
+  for(let i=0;i<(calm?30:small?110:220);i++) drop();
+  for(let i=0;i<5;i++) setTimeout(()=>firework(undefined,undefined,true), i*220);
+  await wait(1400);
+  $('intro').classList.add('out');
+  await wait(800);
+  $('intro').classList.add('hide'); $('wish').classList.remove('hide');
+  opened = true; mood = 'warm'; step = 0;
+  await wait(900);
+  typeWriter();
+};
+
+let skip = false;
+$('ghost').textContent = MESSAGE;
+$('wrap').onclick = () => skip = true;
+async function typeWriter(){
+  // Tách đúng từng emoji ghép
+  const chars = window.Intl?.Segmenter ? [...new Intl.Segmenter('vi').segment(MESSAGE)].map(s=>s.segment) : Array.from(MESSAGE);
+  for(const ch of chars){
+    if(skip) break;
+    $('typed').textContent += ch;
+    await wait(ch==='\n'?250:45);
+  }
+  $('typed').textContent = MESSAGE;
+  $('more').classList.remove('hide'); bells();
+}
+$('more').onclick = () => {
+  $('finale').classList.remove('hide');
+  bells();
+  for(let i=0;i<(calm?3:12);i++) setTimeout(()=>firework(rand(0,W),rand(0,H*.7),true), i*250);
+  for(let i=0;i<(calm?10:60);i++) drop(pick(['💖','💕','🍀','⭐']));
+  $('backBtn').focus();
+};
+$('backBtn').onclick = () => $('finale').classList.add('hide');
